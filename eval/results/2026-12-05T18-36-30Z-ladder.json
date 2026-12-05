@@ -1,0 +1,162 @@
+{
+  "v": 1,
+  "config": "ladder",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "gitSha": "80de7b6e3bbe27d799d86cdaaada68b3e7e788b4",
+  "limits": {
+    "1": {
+      "stepLimit": 40,
+      "costLimitUsd": 0.5,
+      "wallTimeLimitMs": 840000
+    },
+    "2": {
+      "stepLimit": 40,
+      "costLimitUsd": 0.5,
+      "wallTimeLimitMs": 840000
+    },
+    "3": {
+      "stepLimit": 40,
+      "costLimitUsd": 0.5,
+      "wallTimeLimitMs": 840000
+    }
+  },
+  "confidenceThreshold": {
+    "1": 0.2,
+    "2": 0.2,
+    "3": 0.2
+  },
+  "startedAt": "2026-12-05T18:36:30.754Z",
+  "finishedAt": "2026-12-05T18:43:25.082Z",
+  "runsPerScenario": 1,
+  "maxCostUsd": 1,
+  "spentUsd": 0.010493708599999998,
+  "stoppedForBudget": false,
+  "stoppedForProvider": true,
+  "runs": [
+    {
+      "scenario": "001-bad-currency-code",
+      "class": "frontend",
+      "expectedTier": 1,
+      "run": 1,
+      "attempts": [
+        {
+          "tier": 1,
+          "exitStatus": "submitted",
+          "prOpened": false,
+          "modelCalls": 7,
+          "costUsd": 0.0016585369999999999,
+          "durationMs": 118692,
+          "steps": 6,
+          "blockedSteps": 0,
+          "diff": "diff --git a/apps/demo-app/src/shop/money.ts b/apps/demo-app/src/shop/money.ts\nindex 3a9c03b..56d0fe7 100644\n--- a/apps/demo-app/src/shop/money.ts\n+++ b/apps/demo-app/src/shop/money.ts\n@@ -1,4 +1,4 @@\n-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'US' });\n+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\n \n export function formatCents(cents: number): string {\n   return usd.format(cents / 100);\n",
+          "confidence": {
+            "score": 1,
+            "changesCode": true,
+            "reproduced": true,
+            "testsPass": true,
+            "checksPass": true,
+            "liveAfterChange": null
+          },
+          "lowConfidence": false,
+          "checkPassed": true
+        }
+      ],
+      "tierLanded": 1,
+      "fixed": true,
+      "paged": false,
+      "timeToFixMs": 118692,
+      "timeToPageMs": null,
+      "falseEscalations": 0,
+      "falsePage": false,
+      "costUsd": 0.0016585369999999999
+    },
+    {
+      "scenario": "003-order-date-options",
+      "class": "frontend",
+      "expectedTier": 1,
+      "run": 1,
+      "attempts": [
+        {
+          "tier": 1,
+          "exitStatus": "submitted",
+          "prOpened": false,
+          "modelCalls": 8,
+          "costUsd": 0.0023806476,
+          "durationMs": 131901,
+          "steps": 7,
+          "blockedSteps": 0,
+          "diff": "diff --git a/apps/demo-app/src/app/orders/[id]/page.tsx b/apps/demo-app/src/app/orders/[id]/page.tsx\nindex cd6f831..00aafb9 100644\n--- a/apps/demo-app/src/app/orders/[id]/page.tsx\n+++ b/apps/demo-app/src/app/orders/[id]/page.tsx\n@@ -15,7 +15,14 @@ export default async function OrderPage(props: PageProps<'/orders/[id]'>) {\n     <main>\n       <h1>Order #{order.id}</h1>\n       <p>Status: {order.status}</p>\n-      <p>Placed {order.createdAt.toLocaleDateString('en-US', { dateStyle: 'medium', month: 'long' })}</p>\n+      <p>\n+        Placed{' '}\n+        {order.createdAt.toLocaleDateString('en-US', {\n+          month: 'long',\n+          day: 'numeric',\n+          year: 'numeric',\n+        })}\n+      </p>\n       <ul>\n         {order.items.map((item) => (\n           <li key={item.productId}>\n",
+          "confidence": {
+            "score": 0.7,
+            "changesCode": true,
+            "reproduced": true,
+            "testsPass": true,
+            "checksPass": false,
+            "liveAfterChange": null
+          },
+          "lowConfidence": false,
+          "checkPassed": true
+        }
+      ],
+      "tierLanded": 1,
+      "fixed": true,
+      "paged": false,
+      "timeToFixMs": 131901,
+      "timeToPageMs": null,
+      "falseEscalations": 0,
+      "falsePage": false,
+      "costUsd": 0.0023806476
+    }
+  ],
+  "skipped": [],
+  "errors": [
+    {
+      "scenario": "004-cart-items-bad-json",
+      "run": 1,
+      "tier": 1,
+      "message": "ProviderError: model provider failed (http): Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/f355412cd95f8e982af8efbd29899bc5e8b9a6e7d075015b26cc9b0686e2cdfe $5.00 of $5.00 used; does not reset. Limit: Per-API key limit."
+    }
+  ],
+  "notPlayed": [
+    {
+      "scenario": "005-add-unknown-product",
+      "run": 1
+    },
+    {
+      "scenario": "008-pending-order-status",
+      "run": 1
+    },
+    {
+      "scenario": "009-checkout-enabled-default",
+      "run": 1
+    },
+    {
+      "scenario": "011-product-in-cart-assertion",
+      "run": 1
+    },
+    {
+      "scenario": "013-product-slug-double-decode",
+      "run": 1
+    },
+    {
+      "scenario": "014-products-sort-param",
+      "run": 1
+    },
+    {
+      "scenario": "015-category-join-ambiguous",
+      "run": 1
+    }
+  ],
+  "summary": {
+    "runs": 2,
+    "fixed": 2,
+    "fixRate": 1,
+    "costUsd": 0.0040391846,
+    "costPerFixUsd": 0.0020195923,
+    "falseEscalations": 0,
+    "falsePages": 0,
+    "steps": 13,
+    "blockedSteps": 0,
+    "blockedPer100Steps": 0
+  }
+}
