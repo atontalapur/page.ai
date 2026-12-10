@@ -1,0 +1,95 @@
+{
+  "v": 1,
+  "config": "ladder",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "gitSha": "02e59ebae52f78f52285239e0eb22273a6614752",
+  "limits": {
+    "1": {
+      "stepLimit": 40,
+      "costLimitUsd": 0.5,
+      "wallTimeLimitMs": 840000
+    },
+    "2": {
+      "stepLimit": 40,
+      "costLimitUsd": 0.5,
+      "wallTimeLimitMs": 840000
+    },
+    "3": {
+      "stepLimit": 40,
+      "costLimitUsd": 0.5,
+      "wallTimeLimitMs": 840000
+    }
+  },
+  "confidenceThreshold": {
+    "1": 0.2,
+    "2": 0.2,
+    "3": 0.2
+  },
+  "startedAt": "2026-12-10T00:33:08.202Z",
+  "finishedAt": "2026-12-10T00:33:12.008Z",
+  "runsPerScenario": 1,
+  "maxCostUsd": 1,
+  "spentUsd": 0,
+  "stoppedForBudget": false,
+  "stoppedForProvider": true,
+  "runs": [],
+  "skipped": [],
+  "errors": [
+    {
+      "scenario": "001-bad-currency-code",
+      "run": 1,
+      "tier": 1,
+      "message": "ProviderError: model provider failed (http): Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/f355412cd95f8e982af8efbd29899bc5e8b9a6e7d075015b26cc9b0686e2cdfe $5.00 of $5.00 used; does not reset. Limit: Per-API key limit."
+    }
+  ],
+  "notPlayed": [
+    {
+      "scenario": "003-order-date-options",
+      "run": 1
+    },
+    {
+      "scenario": "004-cart-items-bad-json",
+      "run": 1
+    },
+    {
+      "scenario": "005-add-unknown-product",
+      "run": 1
+    },
+    {
+      "scenario": "008-pending-order-status",
+      "run": 1
+    },
+    {
+      "scenario": "009-checkout-enabled-default",
+      "run": 1
+    },
+    {
+      "scenario": "011-product-in-cart-assertion",
+      "run": 1
+    },
+    {
+      "scenario": "013-product-slug-double-decode",
+      "run": 1
+    },
+    {
+      "scenario": "014-products-sort-param",
+      "run": 1
+    },
+    {
+      "scenario": "015-category-join-ambiguous",
+      "run": 1
+    }
+  ],
+  "summary": {
+    "runs": 0,
+    "fixed": 0,
+    "fixRate": 0,
+    "costUsd": 0,
+    "costPerFixUsd": null,
+    "falseEscalations": 0,
+    "falsePages": 0,
+    "steps": 0,
+    "blockedSteps": 0,
+    "blockedPer100Steps": null
+  }
+}
