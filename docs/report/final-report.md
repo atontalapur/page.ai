@@ -171,9 +171,10 @@ replaying interrupted runs once.
 
 ## 6. Statement of AI tool use
 
-We used AI coding assistants throughout development, mainly Claude Code (Anthropic), to write
-and refactor code and tests, review pull requests, and draft documentation, including drafts
-of this report. Every change went through a pull request and CI (lint, typecheck, unit and
+We used AI coding assistants throughout development, mainly Claude Code (Anthropic) and
+Cursor, to write and refactor code and tests, review pull requests, and draft documentation,
+including drafts of this report. PostHog's setup wizard, itself an AI agent, made the first
+pass at the demo app's error tracking, which we cut back by hand. Every change went through a pull request and CI (lint, typecheck, unit and
 integration tests, coverage gates), and the report's numbers come from the committed results
 files through `pnpm eval:report`. The product itself calls models at runtime:
 DeepSeek V4.1 Flash for the agent, GPT-4o mini for triage, `typesafe/jev-1.14` for routing
@@ -182,10 +183,12 @@ decisions and Qwen3 Embedding 8B for the knowledge graph, all through OpenRouter
 ## 7. Team contributions
 
 - Advaith Tontalapur: demo app and the 30 seeded bugs with their self-test; sandbox image
-  and network policy; `execute()`, the tier policy and audit log; Tier 2 GitHub and Tier 3 ops,
-  rollback and approval tools; node daemon kill, cleanup and the Socket.IO link; confidence
-  scoring; eval runner, preregistration, every eval run, charts and the end-to-end harness;
-  PostHog setup; report sections on the system, evaluation and discussion.
+  and network policy; `execute()`, the tier policy and audit log; the node daemon's sandboxed
+  runs, kill, cleanup and Socket.IO link; Tier 2 GitHub and Tier 3 ops, rollback and approval
+  tools; automatic fix starts and run results in the orchestrator; personal dashboard tokens
+  and asking the agent mid-run; confidence scoring; eval runner, preregistration, every eval
+  run, charts and the end-to-end harness; the fake-adapter pipeline test in CI; PostHog setup;
+  report sections on the problem, system, evaluation and discussion.
 - Arjun M: monorepo setup, CI and coverage gates; shared contracts; the mini-swe-agent port;
   per-tier escalation thresholds and the tuning report; error reports for scenarios 003 to 030
   and the stack-frame checks; orchestrator tables, logging and Dockerfile; Twilio paging on a
