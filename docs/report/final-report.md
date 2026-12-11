@@ -193,10 +193,12 @@ decisions and Qwen3 Embedding 8B for the knowledge graph, all through OpenRouter
   per-tier escalation thresholds and the tuning report; error reports for scenarios 003 to 030
   and the stack-frame checks; orchestrator tables, logging and Dockerfile; Twilio paging on a
   trial account; report and README.
-- Nidheesh Vakharia: orchestrator core (issue state machine, fix queue, HTTP API), PostHog
-  ingest, triage and paging, API auth; design system; the daemon's Railway container; dashboard
-  run, approval, kill and debugging views; knowledge graph, GitHub App and PR-driven review;
-  retries for runs on a dead node.
+- Nidheesh Vakharia: orchestrator core (issue state machine, pg-boss queues, HTTP API);
+  PostHog ingest, triage with rules as backup, and Twilio paging; API auth; the Radix design
+  system; the daemon's Railway container; dashboard incidents, run threads, approvals, kill
+  and the debugging page; the knowledge graph, jev routing, the GitHub App and PR review;
+  handing a fix up when a tier can't make it, with settings bugs starting at Tier 3; retries
+  when a node dies; the note that stops a run searching the same thing twice.
 - Daniyal Bhat: dashboard frontend structure, the dashboard and agent overview pages, and
   the frontend implementation and tests; demo.
 
