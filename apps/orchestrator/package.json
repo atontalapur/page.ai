@@ -16,8 +16,8 @@
     "test:integration": "vitest run --project integration"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.5.17",
-    "@nestjs/testing": "^12.6.0",
+    "@electric-sql/pglite": "^0.6.1",
+    "@nestjs/testing": "^12.6.3",
     "@page/config": "workspace:*",
     "@types/node": "catalog:",
     "@types/pg": "catalog:",
@@ -29,11 +29,11 @@
   },
   "dependencies": {
     "@fastify/static": "^10.1.12",
-    "@nestjs/common": "^12.6.0",
-    "@nestjs/core": "^12.6.0",
-    "@nestjs/platform-fastify": "^12.6.0",
-    "@nestjs/platform-socket.io": "^12.6.0",
-    "@nestjs/websockets": "^12.6.0",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-fastify": "^12.6.3",
+    "@nestjs/platform-socket.io": "^12.6.3",
+    "@nestjs/websockets": "^12.6.3",
     "@page/contracts": "workspace:*",
     "@page/db-migrations": "workspace:*",
     "@page/model-client": "workspace:*",
