@@ -1,5 +1,9 @@
 # Final report draft
 
+The submitted report is [final-report.md](final-report.md), rendered to
+[final-report.pdf](final-report.pdf) (6 pages, the course's hard limit). The sections below
+are the longer drafts it condenses.
+
 The team's final report lives in this folder. Each section is a Markdown file here, added
 or changed through a PR that one teammate reviews. That review is the "reviewed by one
 teammate" step the report cards ask for. Contribution notes are due Dec 4.

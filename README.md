@@ -204,6 +204,45 @@ pnpm scenarios:selftest page-sandbox 001-bad-currency-code   # clean, broken and
 Running the eval and the end-to-end test is covered in [eval/README.md](eval/README.md).
 Commits follow Conventional Commits, and commitlint checks them and PR titles.
 
+## Test the agent
+
+Three ways in, from cheapest to closest to production:
+
+```sh
+pnpm db:up && pnpm e2e:fake                       # whole pipeline on fake adapters, as CI runs it; no keys
+pnpm e2e 001-bad-currency-code --target local     # one seeded bug through PostHog, triage, the daemon and a real model
+pnpm eval:run ...                                 # scenarios x configurations with a cost cap; flags in eval/README.md
+```
+
+`pnpm e2e:fake` reads `DATABASE_URL`, so point it at a database you don't mind filling with
+test issues.
+
+`pnpm e2e` needs the orchestrator with `AUTO_START_FIX=true`, a daemon with an
+`OPENROUTER_API_KEY`, and the PostHog webhook pointed at the orchestrator. The dashboard's
+Debugging page can also fire a test error by hand. The eval needs the sandbox image and a
+model key; [eval/README.md](eval/README.md) covers the flags, the budget and how results
+become the report's tables.
+
+## Deploy
+
+Staging runs on Railway as one project with a Postgres service and three app services. Each
+app's README has its one-time setup:
+
+| Service      | Build                                            | Guide                                                                              |
+| ------------ | ------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| orchestrator | `apps/orchestrator/Dockerfile`, `railway.json`   | [Deploy to Railway staging](apps/orchestrator/README.md#deploy-to-railway-staging) |
+| demo app     | `apps/demo-app/railway.json`                     | [Deploy to Railway staging](apps/demo-app/README.md#deploy-to-railway-staging)     |
+| node daemon  | `apps/node/Dockerfile` (`SANDBOX_RUNTIME=local`) | [On a host without Docker](apps/node/README.md#on-a-host-without-docker-railway)   |
+
+Then wire the outside services: a PostHog webhook destination that posts `$exception`
+events to `/ingest/posthog` ([docs/posthog.md](docs/posthog.md)), Twilio numbers for paging
+([docs/twilio.md](docs/twilio.md)), and the GitHub App the agents push and open PRs as,
+created from the dashboard's Settings page ([docs/demo-repo.md](docs/demo-repo.md)).
+`pnpm env:pull` gives teammates the shared variables ([docs/env-sync.md](docs/env-sync.md)).
+On Railway the node has no Docker, so its sandbox loses the network block and per-run limits
+([ADR 0001](docs/adr/0001-sandbox-network-policy.md)); run the daemon on a host with Docker
+where that matters.
+
 ## Repository layout
 
 | Path                     | What it is                                                                                     |
