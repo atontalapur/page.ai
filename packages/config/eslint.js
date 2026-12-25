@@ -5,7 +5,13 @@ import tseslint from 'typescript-eslint';
 
 // Consumers add parserOptions.tsconfigRootDir: import.meta.dirname in their own eslint.config.js.
 export default defineConfig(
-  globalIgnores(['**/dist/', '**/.next/', '**/coverage/']),
+  globalIgnores([
+    '**/dist/',
+    '**/.next/',
+    '**/coverage/',
+    '**/playwright-report/',
+    '**/test-results/',
+  ]),
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
   {

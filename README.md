@@ -198,6 +198,7 @@ pnpm lint               # ESLint in every package, plus dependency-cruiser
 pnpm typecheck
 pnpm test               # unit tests; Postgres-backed ones use PGlite, so no database needed
 pnpm test:integration   # needs DATABASE_URL, from `pnpm db:up`
+pnpm test:browser       # the dashboard in Chromium; setup in apps/ui/README.md
 pnpm scenarios:selftest page-sandbox 001-bad-currency-code   # clean, broken and fixed checks
 ```
 
