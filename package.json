@@ -29,7 +29,8 @@
     "eval:charts": "node eval/scripts/eval-charts.ts",
     "eval:tune": "node eval/scripts/eval-tune.ts",
     "e2e": "node --env-file-if-exists=.env eval/scripts/e2e.ts",
-    "e2e:fake": "bash eval/scripts/e2e-fake.sh"
+    "e2e:fake": "bash eval/scripts/e2e-fake.sh",
+    "test:browser": "bash apps/ui/e2e/run.sh"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",

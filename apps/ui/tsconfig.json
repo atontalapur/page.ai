@@ -2,5 +2,5 @@
   "extends": "@page/config/tsconfig/react.json",
   // @page/contracts exports its .ts sources, which import each other with the extension.
   "compilerOptions": { "allowImportingTsExtensions": true },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "e2e", "vite.config.ts", "playwright.config.ts"]
 }

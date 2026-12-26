@@ -1,0 +1,87 @@
+# Playwright tests of the built dashboard, served by the orchestrator (#213). The orchestrator
+# and a node daemon run on USE_FAKE_ADAPTERS, so there are no model calls and no cost.
+# Not a required check. To make it one, `ui-browser` has to fail when `changes` does, as
+# orchestrator-image.yml does: a skipped job counts as passing.
+name: UI browser tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.changes.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # The dashboard, the orchestrator, the node daemon and the packages they build from.
+      - id: changes
+        uses: ./.github/actions/changes
+        with:
+          patterns: |
+            ^apps/ui/
+            ^apps/orchestrator/
+            ^apps/node/
+            ^packages/agent/
+            ^packages/config/
+            ^packages/contracts/
+            ^packages/db-migrations/
+            ^packages/design-system/
+            ^packages/model-client/
+            ^packages/toolkit/
+            ^eval/scripts/fake-stack\.sh$
+            ^package\.json$
+            ^pnpm-lock\.yaml$
+            ^pnpm-workspace\.yaml$
+            ^\.nvmrc$
+            ^\.github/workflows/ui-browser\.yml$
+            ^\.github/actions/
+
+  ui-browser:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      # Same image and credentials as docker-compose.yml.
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: page
+          POSTGRES_PASSWORD: page
+          POSTGRES_DB: page
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U page -d page"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+    env:
+      DATABASE_URL: postgres://page:page@localhost:5432/page
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: pnpm --filter @page/ui exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:browser
+      # The report holds the page, trace and screenshot of each failed test. The API token in
+      # a trace is a throwaway that stopped working with the run.
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: apps/ui/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

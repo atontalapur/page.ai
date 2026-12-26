@@ -114,3 +114,21 @@ pnpm --filter @page/ui build                                       # dist/, whic
 With `ORCHESTRATOR_URL` set, the dev server proxies `/health`, `/issues`, `/nodes`,
 `/approvals`, `/me` and `/socket.io` to it.
 The orchestrator finds the build's files when it starts, so restart it after a rebuild.
+
+## Browser tests
+
+`e2e/` holds Playwright tests of the built dashboard, served by the orchestrator (#213): the
+incident list to an incident with its runs, steps and patch, a run as a thread, approving and
+rejecting a fix, and a failed runs request. `e2e/run.sh` builds the UI and starts the
+orchestrator and a node daemon on fakes, so it needs Postgres and no keys. Each test opens an
+issue of its own through the PostHog webhook and waits for the fake run to leave a patch.
+
+```sh
+pnpm --filter @page/ui exec playwright install --only-shell chromium  # once
+DATABASE_URL=postgres://... pnpm test:browser                         # port 4100, or E2E_FAKE_PORT
+```
+
+Point `DATABASE_URL` at a database you don't mind filling with test issues. The report goes to
+`apps/ui/playwright-report`, with a trace of each failed test; CI uploads it when the
+`ui-browser` job fails. Under plain `vite` the UI plays the mock source, so don't run these
+tests against it.
