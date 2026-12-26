@@ -63,10 +63,11 @@ test('rejecting a fix sends it to the next tier with the reason', async ({
   const activity = page.getByRole('list', { name: 'Activity' });
   await expect(activity).toContainText('Rejected, sent to Tier 2');
   await expect(activity).toContainText(reason);
-  // The Tier 2 run joins the same thread as it starts, without a reload.
-  await expect(
-    page.getByRole('region', { name: 'Agent thread' }).getByRole('region', { name: 'Tier 2' }),
-  ).toBeVisible();
+  // The Tier 2 run joins the same thread and finishes, without a reload. Its region alone
+  // proves nothing: it also shows for a run still in the queue.
+  const thread = page.getByRole('region', { name: 'Agent thread' });
+  const tier2 = thread.getByRole('region', { name: 'Tier 2' });
+  await expect(tier2.getByText('Patch ready')).toBeVisible({ timeout: 30_000 });
 });
 
 test('a failed runs request shows an error', async ({ signedIn: page, issue }) => {
