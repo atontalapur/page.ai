@@ -23,7 +23,7 @@
     "@vitejs/plugin-react": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
@@ -32,11 +32,11 @@
   "dependencies": {
     "@page/contracts": "workspace:*",
     "@page/design-system": "workspace:*",
-    "@pierre/diffs": "1.6.4",
-    "@solar-icons/react": "2.7.0",
+    "@pierre/diffs": "1.7.3",
+    "@solar-icons/react": "2.8.0",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-router-dom": "^7.18.6",
+    "react-router-dom": "^7.18.8",
     "socket.io-client": "catalog:"
   }
 }
