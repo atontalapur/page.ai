@@ -26,21 +26,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      # The dashboard, the orchestrator and the packages they build from, then the two files
-      # that decide what a fake run does, which the tests read on the page.
+      # The dashboard, the orchestrator, the node daemon and the packages they build from.
       - id: changes
         uses: ./.github/actions/changes
         with:
           patterns: |
             ^apps/ui/
             ^apps/orchestrator/
+            ^apps/node/
+            ^packages/agent/
             ^packages/config/
             ^packages/contracts/
             ^packages/db-migrations/
             ^packages/design-system/
             ^packages/model-client/
-            ^apps/node/src/model/scripted-model\.ts$
-            ^apps/node/src/sandbox/fake-sandboxes\.ts$
+            ^packages/toolkit/
             ^eval/scripts/fake-stack\.sh$
             ^package\.json$
             ^pnpm-lock\.yaml$
