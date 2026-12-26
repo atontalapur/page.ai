@@ -12,8 +12,7 @@ source eval/scripts/fake-stack.sh
 
 # Before the orchestrator starts: it lists the build's files once, at boot.
 pnpm --filter @page/ui build
-# Every test opens an issue of its own, and the default cap is 5 automatic fixes an hour.
-start_fake_stack AUTO_START_FIX_MAX_PER_HOUR=1000
+start_fake_stack
 
 status=0
 PAGE_E2E_URL="$url" PAGE_E2E_API_TOKEN="$api_token" PAGE_E2E_WEBHOOK_SECRET="$webhook_secret" \

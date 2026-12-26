@@ -27,18 +27,18 @@ show_logs() {
   done
 }
 
-# Usage: start_fake_stack [NAME=value ...]   extra environment for the orchestrator
 start_fake_stack() {
   pnpm --filter @page/orchestrator build
 
   # env -i: nothing from this shell or a .env reaches the apps, so no Twilio, PostHog or
-  # OpenRouter key can turn a fake run into a real call.
+  # OpenRouter key can turn a fake run into a real call. The cap on automatic fixes counts the
+  # last hour in the database, so the default of 5 would stall a run soon after another.
   (
     cd apps/orchestrator
     exec env -i PATH="$PATH" HOME="$HOME" DATABASE_URL="$DATABASE_URL" \
-      USE_FAKE_ADAPTERS=true AUTO_START_FIX=true \
+      USE_FAKE_ADAPTERS=true AUTO_START_FIX=true AUTO_START_FIX_MAX_PER_HOUR=1000 \
       POSTHOG_WEBHOOK_SECRET="$webhook_secret" ORCHESTRATOR_API_TOKEN="$api_token" \
-      NODE_SHARED_SECRET="$node_secret" HOST=127.0.0.1 PORT="$port" "$@" \
+      NODE_SHARED_SECRET="$node_secret" HOST=127.0.0.1 PORT="$port" \
       node --enable-source-maps dist/apps/orchestrator/src/main.js
   ) >"$logs/orchestrator.log" 2>&1 &
   pids+=("$!")
