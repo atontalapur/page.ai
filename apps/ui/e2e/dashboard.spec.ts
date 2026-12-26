@@ -17,9 +17,9 @@ test('the incident list opens an incident with its runs, steps and patch', async
 
   const run = page.getByRole('region', { name: 'Tier 1' });
   await expect(run.getByRole('list', { name: 'Tier 1 steps' })).toContainText('Run tests');
-  await expect(run.getByText("currency: 'USD'")).toBeVisible();
-  // The highlighter's own chunk loaded, so the plain fallback is gone.
+  // The plain fallback has the same text, so wait for it to go before reading the diff.
   await expect(run.getByTestId('plain-diff')).toHaveCount(0);
+  await expect(run.getByText("currency: 'USD'")).toBeVisible();
 });
 
 test('a run shows as a thread', async ({ signedIn: page, issue }) => {
